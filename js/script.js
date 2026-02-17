@@ -51,6 +51,26 @@ window.addEventListener('scroll', () => {
   lastScrollY = currentScrollY;
 }, { passive: true });
 
+// Hero Parallax Effect
+const heroBlobs = document.querySelectorAll('.hero-blob');
+if (heroBlobs.length > 0) {
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const heroSection = document.querySelector('.hero-animated');
+    
+    if (heroSection) {
+      const heroHeight = heroSection.offsetHeight;
+      if (scrolled < heroHeight) {
+        heroBlobs.forEach((blob, index) => {
+          const speed = 0.3 + (index * 0.1);
+          const yPos = scrolled * speed;
+          blob.style.transform = `translateY(${yPos}px)`;
+        });
+      }
+    }
+  }, { passive: true });
+}
+
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
@@ -154,5 +174,27 @@ document.querySelectorAll('a[href^="tel:"]').forEach(link => {
 document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
   link.addEventListener('click', function(e) {
     // Allow default behavior for email links
+  });
+});
+
+// FAQ Accordion
+const faqQuestions = document.querySelectorAll('.faq-question');
+faqQuestions.forEach(question => {
+  question.addEventListener('click', () => {
+    const faqItem = question.closest('.faq-item');
+    const isActive = faqItem.classList.contains('active');
+    
+    // Close all other FAQ items
+    document.querySelectorAll('.faq-item').forEach(item => {
+      if (item !== faqItem) {
+        item.classList.remove('active');
+        const btn = item.querySelector('.faq-question');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    
+    // Toggle current FAQ item
+    faqItem.classList.toggle('active');
+    question.setAttribute('aria-expanded', isActive ? 'false' : 'true');
   });
 });
